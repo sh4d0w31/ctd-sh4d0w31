@@ -40,10 +40,10 @@ delai_entre_paquets = 0.8   # secondes entre deux paquets d'une vague
 # attaque : vie retirée au serveur s'il passe     recompense : crédits s'il est bloqué
 # couleurs possibles : "rouge" "orange" "jaune" "vert" "cyan" "bleu" "violet" "rose" "blanc" "gris"
 
-spam_vie = 20
-spam_vitesse = 100
-spam_attaque = 1
-spam_recompense = 3
+spam_vie = 30
+spam_vitesse = 130
+spam_attaque = 4
+spam_recompense = 4
 spam_couleur = "jaune"
 
 ver_vie = 45
@@ -130,9 +130,13 @@ def quand_vague_commence(numero):
 #   numero : le numéro de la vague     vie : la vie qui reste au serveur
 #   on renvoie les crédits de bonus (0 = pas de bonus)
 def quand_vague_finie(numero, vie):
-    bonus = 0
+    if vie == vie_serveur:
+        bonus = 30
+    elif vie >= 10:
+        bonus = 15
+    else:
+        bonus = 0
     return bonus
-
 
 # =============================================================================
 #  ZONE 3 : LES VAGUES (des boucles : for, while)
@@ -161,31 +165,12 @@ def vague(numero):
 # =============================================================================
 #  ZONE 4 : TES CRÉATIONS (des appels de fonction)
 # =============================================================================
-# Crée autant de paquets (6 au plus) et de défenses (3 au plus) que tu veux.
-#
-# Un paquet malveillant : envoie-le ensuite dans vague() avec envoyer("identifiant")
-#   creer_paquet("identifiant", nom="...", vie=..., vitesse=..., attaque=..., recompense=...,
-#                couleur="...", forme="...")
-#   formes : "enveloppe" "ver" "virus" "cadenas" "bombe"
-#
-# Une défense : elle apparaît en bas de l'écran, sur la touche suivante (4, 5, 6)
-#   creer_defense("identifiant", nom="...", prix=..., degats=..., portee=..., cadence=...,
-#                 ralentissement=..., couleur="...", forme="...")
-#   formes : "bouclier" "viseur" "pot" "sablier" "antenne" "tourelle"
-#   ralentissement est facultatif (0 = ne ralentit pas)
-#
-# Les améliorations de ta défense : deux voies, "A" et "B" ; le joueur en choisit une, sur 2 niveaux
-#   creer_amelioration("identifiant de ta défense", "A", nom="...", prix=..., degats=...)
-#   les nombres sont des BONUS, ajoutés aux réglages de ta défense à chaque niveau :
-#   degats, portee, cadence, ralentissement, cibles (nombre de paquets touchés à chaque tir)
-#   le niveau 2 coûte deux fois le prix et ajoute encore le même bonus
-#   écris-les après creer_defense ; les défenses de départ ont déjà les leurs
-#
-# L'identifiant s'écrit en minuscules, sans espace ni accent : c'est le nom que le jeu utilise
-# dans envoyer() et dans les événements. Le nom, lui, est celui affiché à l'écran.
-#
-# Exemple : enlève le # au début de la ligne pour l'essayer.
-# creer_paquet("cheval", nom="Cheval de Troie", vie=80, vitesse=90, attaque=4, recompense=12, couleur="rose", forme="bombe")
 
+# ... tout le texte en commentaire de la zone 4 ...
+
+creer_defense("filtre_soc", nom="Filtre SOC", prix=70, degats=12, portee=140, cadence=3, couleur="violet", forme="antenne")
+creer_amelioration("filtre_soc", "A", nom="Puissance accrue", prix=40, degats=5)
+creer_amelioration("filtre_soc", "B", nom="Cadence rapide", prix=45, cadence=1)
+lancer(globals())  # ne touche pas à cette ligne : elle lance le jeu
 
 lancer(globals())   # ne touche pas à cette ligne : elle lance le jeu

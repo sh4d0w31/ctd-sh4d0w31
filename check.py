@@ -5,7 +5,6 @@
 #   Thonny   : ouvre ce fichier, F5, puis tape le numéro de la mission, ap08 ou ap09 (Entrée = toutes).
 #   Terminal : python3 check.py 3     (une mission)     python3 check.py ap08     (l'atelier et ses commits)
 # Il lit regles.py et rapport.txt sans rien modifier, et ne lance pas le jeu.
-
 import contextlib
 import hashlib
 import inspect
