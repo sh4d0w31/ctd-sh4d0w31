@@ -160,6 +160,8 @@ def vague(numero):
         pause(3)
         afficher("Alerte : rançongiciel détecté !")
         envoyer("rancongiciel")
+    if numero >= 6:
+        envoyer("chiffre")
 
 
 # =============================================================================
@@ -171,6 +173,8 @@ def vague(numero):
 creer_defense("filtre_soc", nom="Filtre SOC", prix=70, degats=12, portee=140, cadence=3, couleur="violet", forme="antenne")
 creer_amelioration("filtre_soc", "A", nom="Puissance accrue", prix=40, degats=5)
 creer_amelioration("filtre_soc", "B", nom="Cadence rapide", prix=45, cadence=1)
+creer_paquet("chiffre", nom="Paquet chiffré", vie=80, vitesse=90, attaque=4, recompense=12, couleur="rose", forme="cadenas")
+
 lancer(globals())  # ne touche pas à cette ligne : elle lance le jeu
 
 lancer(globals())   # ne touche pas à cette ligne : elle lance le jeu
