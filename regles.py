@@ -115,6 +115,8 @@ def quand_paquet_touche(defense, paquet, degats):
 # Un paquet est bloqué (sa vie tombe à 0).
 #   recompense : les crédits prévus dans les réglages
 def quand_paquet_bloque(paquet, recompense):
+    if paquet == "ver":
+        envoyer("spam")
     return recompense
 
 
