@@ -148,9 +148,8 @@ def quand_vague_finie(numero, vie):
 def vague(numero):
     for i in range(4 + numero):
         envoyer("spam")
-    if numero >= 3:
-        pause(2)
-        for i in range(numero - 1):
+    if numero >= 4:
+        for i in range(numero // 2):
             envoyer("ver")
     if numero >= 5:
         pause(2)
