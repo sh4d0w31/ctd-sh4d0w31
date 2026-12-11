@@ -123,9 +123,12 @@ def quand_paquet_bloque(paquet, recompense):
 #   on renvoie les crédits donnés au début de la vague (0 = rien)
 def quand_vague_commence(numero):
     credits = 0
+    if numero % 3 == 0:
+        afficher("Attaque DDoS!", "danger")
+        for i in range(10):
+            envoyer("spam")
+        credits = 20
     return credits
-
-
 # Une vague est terminée.
 #   numero : le numéro de la vague     vie : la vie qui reste au serveur
 #   on renvoie les crédits de bonus (0 = pas de bonus)
